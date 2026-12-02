@@ -12,6 +12,17 @@ export const colors = {
   subscription: "#8fd1bd",
 } as const;
 
+// constants/colors.ts
+export const color = {
+  primary: "#2563eb",
+  primaryLight: "#3b82f6",
+  primarySoft: "#dbeafe",
+  muted: "#9ca3af",
+  danger: "#ef4444",
+  ink: "#111827",
+  white: "#ffffff",
+} as const;
+
 export const spacing = {
   0: 0,
   1: 4,

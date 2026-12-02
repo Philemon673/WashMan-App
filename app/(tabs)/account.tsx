@@ -1,4 +1,4 @@
-import { BOOKINGS } from "../../constants/data";
+import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import {
@@ -15,6 +15,12 @@ import {
 } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import { BOOKINGS } from "../../constants/data";
+import FeedSection from "@/single-provider-components/feed/feed";
+
+export function Dot({ className = "bg-gray-400" }: { className?: string }) {
+    return <View className={`w-1 h-1 rounded-full mx-1.5 ${className}`} />;
+}
 
 /* ----------------------------- Types ----------------------------- */
 
@@ -75,7 +81,11 @@ export default function ProviderProfileCard({
     const bookings = BOOKINGS ?? [];
 
     return (
-        <>
+        <ScrollView
+            className="flex-1 bg-[#F8FAFF]"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 140 }}
+        >
             <View className="mb-2 overflow-hidden border border-gray-100 rounded-b-2xl">
                 {/* Cover */}
                 <View className="relative h-36">
@@ -280,7 +290,7 @@ export default function ProviderProfileCard({
 
             {/* ── Quick Actions ── */}
             <View className="px-1 pb-4">
-                <Text className="text-[17px] font-black text-gray-900 mb-3">
+                <Text className="text-[17px] font-black text-gray-900 mb-3 px-2">
                     Quick Actions
                 </Text>
 
@@ -331,7 +341,10 @@ export default function ProviderProfileCard({
                             }
                             className="bg-blue-50 px-3 py-1.5 rounded-xl active:opacity-80"
                         >
-                            <Text className="text-[12px] font-bold text-blue-600">Manage All →</Text>
+                            <Text className="text-[12px] font-bold text-blue-600">Manage All
+                                <Feather name="arrow-right" size={12} color="#2563eb" style={{ marginLeft: 4 }} />
+                            </Text>
+
                         </Pressable>
                     </View>
 
@@ -380,15 +393,16 @@ export default function ProviderProfileCard({
             {/* ── Recent Activities ── */}
             <View className="px-1 pb-5">
                 <View className="flex-row items-center justify-between mb-3">
-                    <Text className="text-[17px] font-black text-gray-900">
+                    <Text className="text-[17px] font-black text-gray-900 px-2">
                         Recent Activities
                     </Text>
                     <Pressable
                         onPress={() => router.push("/singleprovider-dashboard/orders" as any)}
                         className="active:opacity-80"
                     >
-                    <Text className="text-sm text-red-500">Debug: bookings count {bookings.length}</Text>
-                        <Text className="text-[13px] font-bold text-[#3b82f6]">View All</Text>
+                        <Text className="text-[12px] font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-xl active:opacity-80">View All
+                            <Feather name="arrow-right" size={12} color="#2563eb" style={{ marginLeft: 4 }} />
+                        </Text>
                     </Pressable>
                 </View>
 
@@ -421,9 +435,9 @@ export default function ProviderProfileCard({
                                 <Text className="text-[14px] font-bold text-gray-900 leading-tight">
                                     {booking.name}
                                 </Text>
-                                <Text className="text-[12px] text-gray-400 mt-0.5">
-                                    {booking.service} • {booking.distance}
-                                </Text>
+                                <Text className="text-[12px] text-gray-400">{booking.service}</Text>
+
+                                <Text className="text-[12px] text-gray-400">{booking.distance}</Text>
                                 <Text
                                     className="text-[12px] font-bold mt-1"
                                     style={{ color: booking.statusColor }}
@@ -441,6 +455,9 @@ export default function ProviderProfileCard({
                     ))}
                 </View>
             </View>
-        </>
+            <View >
+                <FeedSection />
+            </View>
+        </ScrollView>
     );
 }

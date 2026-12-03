@@ -2,7 +2,7 @@ import FeedSection from "@/single-provider-components/feed/feed";
 import WelcomeHeader from "@/single-provider-components/welcomeheader/navbar";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import {
     BadgeCheck,
     Briefcase,
@@ -18,6 +18,7 @@ import {
 import { useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { BOOKINGS } from "../../constants/data";
+import EditProfileModal from "@/single-provider-components/EditProfileModal";
 
 export function Dot({ className = "bg-gray-400" }: { className?: string }) {
     return <View className={`w-1 h-1 rounded-full mx-1.5 ${className}`} />;
@@ -57,6 +58,15 @@ interface ProviderProfileCardProps {
 
 const CURRENCY_SYMBOL = "XAF";
 const EMPTY_SERVICES: Service[] = [];
+const DEFAULT_PROFILE: ProfileData = {
+    cover: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80",
+    avatar: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?w=100&q=80",
+    name: "Washman John",
+    title: "Owner & Master Cleaner",
+    experience: "8 Years Exp.",
+    location: "Douala, Bonaberi",
+    about: "",
+};
 
 
 
@@ -73,6 +83,11 @@ export default function ProviderProfileCard({
 }: ProviderProfileCardProps) {
     const router = useRouter();
     const [aboutOpen, setAboutOpen] = useState(false);
+    const [showEditModal, setShowEditModal] = useState(false);
+    const [profile, setProfile] = useState<ProfileData>(() => ({
+        ...DEFAULT_PROFILE,
+        ...profileData,
+    }));
 
     const earningsSign = earningsChangePercent >= 0 ? "+" : "";
 
@@ -84,20 +99,19 @@ export default function ProviderProfileCard({
     const bookings = BOOKINGS ?? [];
 
     return (
+        <>
         <ScrollView
             className="flex-1 bg-[#F8FAFF]"
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{ paddingBottom: 140 }}
         >
-            <WelcomeHeader name={profileData?.name} avatarSrc={profileData?.avatar} />
+            <WelcomeHeader name={profile.name} />
             <View className="mb-2 overflow-hidden border border-gray-100 rounded-b-2xl">
                 {/* Cover */}
                 <View className="relative h-36">
                     <Image
                         source={{
-                            uri:
-                                profileData?.cover ||
-                                "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80",
+                            uri: profile.cover || DEFAULT_PROFILE.cover,
                         }}
                         accessibilityLabel="Laundry Banner"
                         className="w-full h-full"
@@ -120,11 +134,9 @@ export default function ProviderProfileCard({
                         <View className="flex-row items-center gap-3">
                             <Image
                                 source={{
-                                    uri:
-                                        profileData?.avatar ||
-                                        "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?w=100&q=80",
+                                    uri: profile.avatar || DEFAULT_PROFILE.avatar,
                                 }}
-                                accessibilityLabel={profileData?.name || "Washman John"}
+                                accessibilityLabel={profile.name || "Washman John"}
                                 className="w-16 h-16 rounded-xl border-2 border-white -mt-10"
                                 style={{
                                     shadowColor: "#000",
@@ -137,10 +149,10 @@ export default function ProviderProfileCard({
                             />
                             <View>
                                 <Text className="text-[15px] font-black text-gray-900">
-                                    {profileData?.name || "Washman John"}
+                                    {profile.name || "Washman John"}
                                 </Text>
                                 <Text className="text-[12px] text-gray-400">
-                                    {profileData?.title || "Owner & Master Cleaner"}
+                                    {profile.title || "Owner & Master Cleaner"}
                                 </Text>
                             </View>
                         </View>
@@ -156,13 +168,13 @@ export default function ProviderProfileCard({
                         <View className="flex-row items-center gap-1.5">
                             <Briefcase size={14} color="#9CA3AF" />
                             <Text className="text-gray-500 text-[12px]">
-                                {profileData?.experience || "8 Years Exp."}
+                                {profile.experience || "8 Years Exp."}
                             </Text>
                         </View>
                         <View className="flex-row items-center gap-1.5">
                             <MapPin size={14} color="#9CA3AF" />
                             <Text className="text-gray-500 text-[12px]">
-                                {profileData?.location || "Douala, Bonaberi"}
+                                {profile.location || "Douala, Bonaberi"}
                             </Text>
                         </View>
                     </View>
@@ -171,7 +183,7 @@ export default function ProviderProfileCard({
                     <View className="flex-row gap-2.5 pb-4 bg-white">
                         <Pressable
                             onPress={() =>
-                                router.push("/singleprovider-dashboard/profile/verifications" as any)
+                                router.push("/singleprovider-dashboard/profile/verifications" as Href)
                             }
                             className="flex-1 flex-row items-center justify-center gap-2 bg-blue-50 px-5 py-2.5 rounded-xl active:opacity-80"
                         >
@@ -182,7 +194,10 @@ export default function ProviderProfileCard({
                         </Pressable>
 
                         <Pressable
-                            onPress={onEditClick}
+                            onPress={() => {
+                                onEditClick?.();
+                                setShowEditModal(true);
+                            }}
                             className="flex-row items-center justify-center gap-2 bg-[#345ee8] px-[18px] py-2.5 rounded-xl active:opacity-80"
                         >
                             <PenLine size={14} color="#fff" />
@@ -205,7 +220,7 @@ export default function ProviderProfileCard({
                         {aboutOpen && (
                             <ScrollView className="max-h-40 mt-2" nestedScrollEnabled>
                                 <Text className="text-[13px] text-gray-500 leading-relaxed">
-                                    {profileData?.about ||
+                                    {profile.about ||
                                         "No bio available yet. Click Edit to add information about your business."}
                                 </Text>
                             </ScrollView>
@@ -463,5 +478,16 @@ export default function ProviderProfileCard({
                 <FeedSection />
             </View>
         </ScrollView>
+
+        <EditProfileModal
+            visible={showEditModal}
+            onClose={() => setShowEditModal(false)}
+            initialData={profile}
+            onSave={(updated) => {
+                setProfile(updated);
+                setShowEditModal(false);
+            }}
+        />
+        </>
     );
 }

@@ -40,7 +40,7 @@ type PostProps<T extends Post> = {
 // ── Shared sub-components ──────────────────────────────────────────────────
 function PostHeader({ post }: { post: Post }) {
   return (
-    <View className="flex-row items-center justify-between px-4 pt-3 pb-2">
+    <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
       <View className="flex-row items-center gap-2.5">
         <Image
           source={{ uri: AVATAR_URL }}
@@ -223,8 +223,8 @@ export default function FeedSection() {
   const ToggleIcon = showAll ? ChevronUp : ChevronDown;
 
   return (
-    <View className="px-4 pb-6">
-      <Text className="text-[17px] font-black text-gray-900 mb-3">Feeds</Text>
+    <View className="px-1 pb-6">
+      <Text className="text-[17px] font-black text-gray-900 mb-3 px-2">Feeds</Text>
 
       <View className="gap-4">{visiblePosts.map(renderPost)}</View>
 

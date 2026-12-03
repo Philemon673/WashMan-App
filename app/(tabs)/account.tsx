@@ -1,3 +1,5 @@
+import FeedSection from "@/single-provider-components/feed/feed";
+import WelcomeHeader from "@/single-provider-components/welcomeheader/navbar";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
@@ -16,7 +18,6 @@ import {
 import { useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { BOOKINGS } from "../../constants/data";
-import FeedSection from "@/single-provider-components/feed/feed";
 
 export function Dot({ className = "bg-gray-400" }: { className?: string }) {
     return <View className={`w-1 h-1 rounded-full mx-1.5 ${className}`} />;
@@ -57,6 +58,8 @@ interface ProviderProfileCardProps {
 const CURRENCY_SYMBOL = "XAF";
 const EMPTY_SERVICES: Service[] = [];
 
+
+
 /* ------------------------ ProviderProfileCard ------------------------ */
 
 export default function ProviderProfileCard({
@@ -86,6 +89,7 @@ export default function ProviderProfileCard({
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{ paddingBottom: 140 }}
         >
+            <WelcomeHeader name={profileData?.name} avatarSrc={profileData?.avatar} />
             <View className="mb-2 overflow-hidden border border-gray-100 rounded-b-2xl">
                 {/* Cover */}
                 <View className="relative h-36">

@@ -18,15 +18,15 @@ const Services = () => {
   return (
     <View className="gap-4">
       {/* Header: title + Explore all */}
-      <View className="flex-row items-center justify-between">
-        <Text className="text-2xl font-sans-bold text-[#181C20]">
+      <View className="flex-row items-center justify-between px-2">
+        <Text className="text-[17px] font-black text-gray-900">
           Services
         </Text>
-        <Pressable className="flex-row items-center gap-1">
-          <Text className="text-base font-sans-bold text-[#006C49]">
+        <Pressable className="flex-row items-center gap-1 bg-blue-50 px-3 py-1.5 rounded-xl active:opacity-80">
+          <Text className="text-[12px] font-bold text-blue-600">
             Explore all
           </Text>
-          <ArrowRightIcon size={16} />
+          <ArrowRightIcon size={14} />
         </Pressable>
       </View>
 
@@ -39,24 +39,17 @@ const Services = () => {
         {services.map(({ id, name, price, Icon }) => (
           <View
             key={id}
-            className="w-28 items-center gap-3 rounded-3xl bg-white px-3 py-5"
-            style={{
-              shadowColor: "#000",
-              shadowOpacity: 0.05,
-              shadowRadius: 8,
-              shadowOffset: { width: 0, height: 2 },
-              elevation: 2,
-            }}
+            className="w-28 items-center gap-3 rounded-2xl bg-white px-3 py-4 shadow-sm border border-gray-100"
           >
-            <Icon size={56} />
-            <View className="items-center gap-1 ">
+            <Icon size={52} />
+            <View className="items-center gap-1">
               <Text
-                className="text-center text-base font-sans-bold text-[#181C20]"
+                className="text-center text-[13px] font-bold text-gray-900"
                 numberOfLines={2}
               >
                 {name}
               </Text>
-              <Text className="text-center text-sm font-sans-semibold text-[#006C49]">
+              <Text className="text-center text-[13px] font-black text-blue-600">
                 {price}
               </Text>
             </View>

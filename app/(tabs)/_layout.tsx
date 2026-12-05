@@ -12,9 +12,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const tabBar = components.tabBar;
 
 const BAR_BG = "#FFFFFF";
-const ACTIVE = "#006C49";
+const ACTIVE = "#2563EB";
 const INACTIVE = "#6C7A71";
-const PILL = "#CFF8E3";
+const PILL = "#DBEAFE";
 
 interface TabIconProps {
   focused: boolean;

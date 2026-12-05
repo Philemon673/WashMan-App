@@ -20,12 +20,12 @@ export default function PickupLocation({
 
       {/* Middle: label + address */}
       <View className="flex-1 pr-2">
-        <Text className="text-xs font-sans-semibold uppercase tracking-widest text-slate-600">
+        <Text className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
           Pickup location
         </Text>
         <Text
           numberOfLines={1}
-          className="text-lg font-sans-bold text-slate-900"
+          className="text-[14px] font-bold text-gray-900"
         >
           {address}
         </Text>
@@ -37,7 +37,7 @@ export default function PickupLocation({
         hitSlop={8}
         className="flex-row items-center gap-1"
       >
-        <Text className="text-base font-sans-bold text-[#006C49]">Change</Text>
+        <Text className="text-[12px] font-bold text-blue-600">Change</Text>
         <ChevronDown />
       </Pressable>
     </View>

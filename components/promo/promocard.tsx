@@ -21,15 +21,15 @@ const PromoCard = ({
 }: PromoCardProps) => {
     return (
         <LinearGradient
-            colors={["#006C49", "#0F8A5F"]}
+            colors={["#2563EB", "#3B82F6"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={{ borderRadius: 24, padding: 20, overflow: "hidden" }}
+            style={{ borderRadius: 16, padding: 20, overflow: "hidden" }}
         >
             {/* Badge */}
             <View className="flex-row items-center gap-2 self-start rounded-full bg-white/15 px-3 py-1.5">
                 <CheckBadgeIcon size={16} />
-                <Text className="text-xs font-sans-bold tracking-wide text-[#9FF4CC]">
+                <Text className="text-[11px] font-bold tracking-wide text-blue-100">
                     {badge}
                 </Text>
             </View>
@@ -37,17 +37,17 @@ const PromoCard = ({
             {/* Text + image */}
             <View className="mt-4 flex-row items-center gap-4">
                 <View className="flex-1 gap-2">
-                    <Text className="text-2xl font-sans-extrabold text-white">
+                    <Text className="text-[18px] font-black text-white">
                         {title}
                     </Text>
-                    <Text className="text-base font-sans-regular text-[#CFF8E3]">
+                    <Text className="text-[12px] text-blue-100">
                         {description}
                     </Text>
                 </View>
                 <Image
                     source={towel}
                     resizeMode="cover"
-                    className="size-28 rounded-2xl"
+                    className="size-24 rounded-2xl"
                 />
             </View>
 
@@ -55,22 +55,22 @@ const PromoCard = ({
             <View className="mt-5 flex-row items-center gap-3">
                 <Pressable
                     onPress={() => Clipboard.setStringAsync(code)}
-                    className="h-14 flex-1 flex-row items-center justify-between rounded-2xl bg-white/15 px-4"
+                    className="h-12 flex-1 flex-row items-center justify-between rounded-xl bg-white/15 px-4"
                 >
                     <View>
-                        <Text className="text-xs font-sans-semibold text-[#CFF8E3]">
+                        <Text className="text-[10px] font-semibold text-blue-100">
                             CODE:
                         </Text>
-                        <Text className="text-base font-sans-bold text-white">{code}</Text>
+                        <Text className="text-[14px] font-bold text-white">{code}</Text>
                     </View>
-                    <CopyIcon size={20} />
+                    <CopyIcon size={18} />
                 </Pressable>
 
                 <Pressable
                     onPress={onClaim}
-                    className="h-14 items-center justify-center rounded-full bg-[#9FF4CC] px-6"
+                    className="h-12 items-center justify-center rounded-xl bg-white px-5 active:opacity-80"
                 >
-                    <Text className="text-center text-base font-sans-bold text-[#006C49]">
+                    <Text className="text-center text-[13px] font-bold text-blue-600">
                         Claim Offer
                     </Text>
                 </Pressable>

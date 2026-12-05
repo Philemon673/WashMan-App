@@ -39,41 +39,40 @@ const CarePackages = () => {
   return (
     <View className="gap-4">
       {/* Header */}
-      <View className="flex-row items-start justify-between">
+      <View className="flex-row items-start justify-between px-2">
         <View className="flex-1 pr-3">
-          <Text className="text-xl font-sans-bold text-[#181C20]">
+          <Text className="text-[17px] font-black text-gray-900">
             Popular Service Providers
           </Text>
-          <Text className="text-base font-sans-regular text-slate-600">
+          <Text className="text-[12px] text-gray-400">
             Reliable, fast and affordable service
           </Text>
         </View>
         <Pressable
           onPress={() => console.log("view more")}
-          className="flex-row items-center gap-1 pt-1 active:opacity-80"
+          className="flex-row items-center gap-1 bg-blue-50 px-3 py-1.5 rounded-xl active:opacity-80"
         >
-          <Text className="text-base font-sans-bold text-[#006C49]">View More</Text>
-          <ArrowRightIcon size={18} />
+          <Text className="text-[12px] font-bold text-blue-600">View More</Text>
+          <ArrowRightIcon size={14} />
         </Pressable>
       </View>
 
       {/* Package cards */}
-      <View className="gap-4">
+      <View className="gap-3">
         {packages.map((item) => (
           <View
             key={item.id}
-            className="flex-row items-center gap-3 rounded-3xl bg-white p-3"
-            style={{ boxShadow: "0px 6px 16px rgba(15, 23, 42, 0.08)" }}
+            className="flex-row items-center gap-3 rounded-2xl bg-white p-4 shadow-sm border border-gray-100"
           >
             {/* Photo + badge */}
-            <View className="h-28 w-24 overflow-hidden rounded-2xl">
+            <View className="h-24 w-24 overflow-hidden rounded-xl">
               <Image
                 source={item.image}
                 resizeMode="cover"
                 className="h-full w-full"
               />
-              <View className="absolute bottom-2 left-2 rounded-lg bg-white/90 px-2 py-1">
-                <Text className="text-xs font-sans-semibold text-[#3D4943]">
+              <View className="absolute bottom-1.5 left-1.5 rounded-lg bg-white/90 px-2 py-0.5">
+                <Text className="text-[10px] font-bold text-blue-600">
                   {item.badge}
                 </Text>
               </View>
@@ -81,24 +80,24 @@ const CarePackages = () => {
 
             {/* Details */}
             <View className="flex-1 gap-1">
-              <Text className="text-xl font-sans-bold text-[#181C20]">
+              <Text className="text-[14px] font-bold text-gray-900 leading-tight">
                 {item.name}
               </Text>
-              <Text className="text-base font-sans-regular text-slate-600">
+              <Text className="text-[12px] text-gray-400">
                 {item.description}
               </Text>
-              <View className="flex-row items-center gap-1">
-                <StarIcon size={16} />
-                <Text className="text-sm font-sans-semibold text-[#181C20]">
+              <View className="flex-row items-center gap-1 mt-0.5">
+                <StarIcon size={14} />
+                <Text className="text-[12px] font-bold text-gray-900">
                   {item.rating}
                 </Text>
-                <Text className="text-sm font-sans-regular text-slate-500">
+                <Text className="text-[12px] text-gray-400">
                   {item.reviews}
                 </Text>
                 <View className="px-1">
                   <BulletDot />
                 </View>
-                <Text className="text-base font-sans-bold text-[#006C49]">
+                <Text className="text-[13px] font-black text-blue-600">
                   {item.price}
                 </Text>
               </View>
@@ -114,9 +113,9 @@ const CarePackages = () => {
       {/* View More button */}
       <Pressable
         onPress={() => console.log("view more")}
-        className="h-12 flex-row items-center justify-center gap-2 rounded-full bg-[#9FF4CC] px-6 mb-8 active:opacity-80"
+        className="w-full py-3 rounded-2xl border-2 border-blue-100 bg-blue-50 active:bg-blue-100 flex-row items-center justify-center mb-8"
       >
-        <Text className="text-base font-sans-bold text-[#006C49]">View More</Text>
+        <Text className="text-[13px] font-bold text-blue-600">View More</Text>
       </Pressable>
     </View>
   );
